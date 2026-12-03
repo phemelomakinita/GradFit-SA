@@ -8,6 +8,9 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        ViewData["AppName"] = "GradFit SA";
+        ViewData["Description"] = "Check your eligibility for IT opportunities.";
+
         return View();
     }
 
