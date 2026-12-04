@@ -1,8 +1,35 @@
-﻿@{
+﻿
+@model GradFitSA.Models.GraduateDetails  //This tells Razor that the view will work with the GraduateDetails model.
+
+@{
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1>@ViewData["AppName"]</h1>
-    <p>@ViewData["Description"]</p>
+<div>
+    <h2>Tell us about yourself</h2>
+    <p>Enter your details to check your eligibility for IT opportunities.</p>
+
+    <form asp-controller="Home" asp-action="Index" method="post">
+
+        <div class="mb-3">
+            <label asp-for="Qualification" class="form-label"></label>
+            <input asp-for="Qualification" class="form-control" />
+            <span asp-validation-for="Qualification" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Specialisation" class="form-label"></label>
+            <input asp-for="Specialisation" class="form-control" />
+            <span asp-validation-for="Specialisation" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExperienceYears" class="form-label"></label>
+            <input asp-for="ExperienceYears" class="form-control" type="number" min="0" max="50" />
+            <span asp-validation-for="ExperienceYears" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Check Opportunities</button>
+
+    </form>
 </div>

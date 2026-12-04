@@ -6,12 +6,24 @@ namespace GradFitSA.Controllers;
 
 public class HomeController : Controller
 {
+    [HttpGet]
     public IActionResult Index()
     {
         ViewData["AppName"] = "GradFit SA";
         ViewData["Description"] = "Check your eligibility for IT opportunities.";
 
         return View();
+    }
+
+    [HttpPost]
+    public IActionResult Index(GraduateDetails graduateDetails)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(graduateDetails);
+        }
+
+        return Content("Graduate details received successfully!");
     }
 
     public IActionResult Privacy()
