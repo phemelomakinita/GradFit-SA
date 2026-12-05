@@ -1,0 +1,68 @@
+﻿@model GradFitSA.ViewModels.OpportunityListViewModel
+
+@{
+    ViewData["Title"] = "Opportunities";
+}
+
+<div class="page-heading">
+    <h2>Available Opportunities</h2>
+    <p>Here are the opportunities compared against your details.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary mb-3">
+        Back to My Details
+    </a>
+</div>
+
+<div class="graduate-summary mb-4">
+    <h4>Your Details</h4>
+    <p><strong>Qualification:</strong> @Model.Graduate.Qualification</p>
+    <p><strong>Specialisation:</strong> @Model.Graduate.Specialisation</p>
+    <p><strong>Experience:</strong> @Model.Graduate.ExperienceYears years</p>
+</div>
+
+@if (!Model.Opportunities.Any())
+{
+    <p>No opportunities are currently available.</p>
+}
+else
+{
+
+    @foreach (var opportunity in Model.Opportunities)
+    {
+        bool qualificationMet = Model.QualificationMatches(opportunity);
+        bool specialisationMet = Model.SpecialisationMatches(opportunity);
+        bool experienceMet = Model.ExperienceMatches(opportunity);
+        bool eligible = Model.IsEligible(opportunity);
+
+        <div class="opportunity-card mb-3">
+            <h4>@opportunity.Title</h4>
+
+            <p><strong>Company:</strong> @opportunity.CompanyName</p>
+            <p>@opportunity.Description</p>
+
+            <h5>Eligibility requirements</h5>
+
+            <ul class="requirement-list">
+                <li class="@(qualificationMet ? "met" : "unmet")">
+                    Qualification: @(qualificationMet ? "Met" : "Not met")
+                </li>
+                <li class="@(specialisationMet ? "met" : "unmet")">
+                    Specialisation: @(specialisationMet ? "Met" : "Not met")
+                </li>
+                <li class="@(experienceMet ? "met" : "unmet")">
+                    Experience: @(experienceMet ? "Met" : "Not met")
+                </li>
+            </ul>
+
+            <p class="eligibility-status @(eligible ? "eligible" : "not-eligible")">
+                @(eligible ? "Eligible — You meet all listed requirements."
+                           : "Not Eligible — Some requirements are not met.")
+            </p>
+        </div>
+    }
+
+}
+
+<p class="text-muted">
+    Eligibility results are based on the requirements listed here and do not
+    guarantee acceptance by an employer.
+</p>

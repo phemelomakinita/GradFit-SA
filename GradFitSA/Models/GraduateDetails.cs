@@ -12,7 +12,8 @@ namespace GradFitSA.Models
         [StringLength(100)]
         public string Specialisation { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Experience is required.")]
         [Range(0, 50, ErrorMessage = "Experience must be between 0 and 50 years.")]
-        public int ExperienceYears { get; set; }
+        public int? ExperienceYears { get; set; }
     }
 }
