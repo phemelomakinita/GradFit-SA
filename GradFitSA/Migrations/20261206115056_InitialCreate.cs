@@ -14,14 +14,14 @@ namespace GradFitSA.Migrations
                 name: "Opportunities",
                 columns: table => new
                 {
-                    OpportunityId = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Title = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    CompanyName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    RequiredQualification = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    RequiredSpecialisation = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    MinimumExperienceYears = table.Column<int>(type: "INTEGER", nullable: false),
-                    Description = table.Column<string>(type: "TEXT", maxLength: 500, nullable: false)
+                    OpportunityId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Title = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    CompanyName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    RequiredQualification = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    RequiredSpecialisation = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    MinimumExperienceYears = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false)
                 },
                 constraints: table =>
                 {
